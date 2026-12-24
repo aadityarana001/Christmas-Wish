@@ -131,6 +131,28 @@
 
       <div class="second-gift-actions">
         <button id="btn-back-first-gift" class="second-back-btn" type="button">← Back to Wish</button>
+        <button id="btn-open-third-gift" class="third-gift-trigger" type="button">
+          <span>Open 3rd Gift</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3rd Gift: Personal Letter -->
+  <section id="third-gift-wrap" class="third-gift-wrap" aria-hidden="true" aria-label="Third Christmas gift">
+    <div class="letter-envelope">
+      <div class="letter-header">
+        <span class="third-eyebrow">Third Gift</span>
+        <h2 id="third-gift-title" class="third-title">A Letter From My Heart</h2>
+      </div>
+
+      <label class="letter-writing-label" for="third-gift-letter">Write something special for her</label>
+      <textarea id="third-gift-letter" class="letter-writing-area" maxlength="3000" spellcheck="true"></textarea>
+
+      <div class="letter-actions">
+        <button id="btn-back-second-gift" class="letter-back-btn" type="button">← Back to Wishes</button>
+        <span id="letter-save-status" class="letter-save-status" aria-live="polite">Saved automatically</span>
       </div>
     </div>
   </section>

@@ -37,6 +37,12 @@
     secondGiftTitle: $("second-gift-title"),
     polaroidGallery: $("polaroid-gallery"),
     btnBackFirstGift: $("btn-back-first-gift"),
+    btnOpenThirdGift: $("btn-open-third-gift"),
+    thirdGiftWrap: $("third-gift-wrap"),
+    thirdGiftTitle: $("third-gift-title"),
+    thirdGiftLetter: $("third-gift-letter"),
+    letterSaveStatus: $("letter-save-status"),
+    btnBackSecondGift: $("btn-back-second-gift"),
     wishWrap: $("wish-card-wrap"),
     wishYear: $("wish-year"),
     wishHeadline: $("wish-headline"),
@@ -117,6 +123,19 @@
       });
     }
 
+    if (els.thirdGiftTitle) {
+      els.thirdGiftTitle.textContent = cfg.thirdGiftTitle || "A Letter From My Heart";
+    }
+    if (els.thirdGiftLetter) {
+      var savedLetter = "";
+      try {
+        savedLetter = window.localStorage.getItem("christmas-wish-third-gift-letter") || "";
+      } catch (error) {
+        savedLetter = "";
+      }
+      els.thirdGiftLetter.value = savedLetter || cfg.thirdGiftLetter || "";
+    }
+
     if (!cfg.features.showWatermark && els.brandBadge) {
       els.brandBadge.classList.add("hidden");
     }
@@ -173,9 +192,22 @@
     }
   }
 
+  function setThirdGiftVisible(show) {
+    if (!els.thirdGiftWrap) return;
+    if (show) {
+      els.thirdGiftWrap.classList.add("visible");
+      els.thirdGiftWrap.setAttribute("aria-hidden", "false");
+      if (els.thirdGiftLetter) els.thirdGiftLetter.focus();
+    } else {
+      els.thirdGiftWrap.classList.remove("visible");
+      els.thirdGiftWrap.setAttribute("aria-hidden", "true");
+    }
+  }
+
   function openFirstGift() {
     setFirstGiftPromptVisible(false);
     setSecondGiftVisible(false);
+    setThirdGiftVisible(false);
     if (els.firstGiftPrompt) els.firstGiftPrompt.classList.remove("full-view-mode");
     if (window.ChristmasScene && typeof window.ChristmasScene.hideFullView === "function") {
       window.ChristmasScene.hideFullView();
@@ -191,6 +223,7 @@
   function openSecondGift() {
     setWishCardVisible(false);
     setFirstGiftPromptVisible(false);
+    setThirdGiftVisible(false);
     setSceneBadge("Second Gift · Little Wishes");
     if (window.ChristmasAudio) {
       window.ChristmasAudio.unlock();
@@ -201,13 +234,33 @@
 
   function backToFirstGift() {
     setSecondGiftVisible(false);
+    setThirdGiftVisible(false);
     setSceneBadge("First Gift · Merry Christmas");
     setWishCardVisible(true);
+  }
+
+  function openThirdGift() {
+    setSecondGiftVisible(false);
+    setFirstGiftPromptVisible(false);
+    setWishCardVisible(false);
+    setSceneBadge("Third Gift · A Letter");
+    if (window.ChristmasAudio) {
+      window.ChristmasAudio.unlock();
+      window.ChristmasAudio.playTreeChime();
+    }
+    setThirdGiftVisible(true);
+  }
+
+  function backToSecondGift() {
+    setThirdGiftVisible(false);
+    setSceneBadge("Second Gift · Little Wishes");
+    setSecondGiftVisible(true);
   }
 
   function backToFirstGiftPrompt() {
     setWishCardVisible(false);
     setSecondGiftVisible(false);
+    setThirdGiftVisible(false);
     setSceneBadge("Scene 6 · First Gift");
     if (els.firstGiftPrompt) els.firstGiftPrompt.classList.add("full-view-mode");
     if (window.ChristmasScene && typeof window.ChristmasScene.showFullView === "function") {
@@ -271,6 +324,7 @@
     setWishCardVisible(false);
     setFirstGiftPromptVisible(false);
     setSecondGiftVisible(false);
+    setThirdGiftVisible(false);
     if (els.firstGiftPrompt) els.firstGiftPrompt.classList.remove("full-view-mode");
     if (window.ChristmasScene && typeof window.ChristmasScene.hideFullView === "function") {
       window.ChristmasScene.hideFullView();
@@ -292,6 +346,7 @@
     setWishCardVisible(false);
     setFirstGiftPromptVisible(false);
     setSecondGiftVisible(false);
+    setThirdGiftVisible(false);
     if (els.firstGiftPrompt) els.firstGiftPrompt.classList.remove("full-view-mode");
     if (window.ChristmasScene && typeof window.ChristmasScene.hideFullView === "function") {
       window.ChristmasScene.hideFullView();
@@ -319,6 +374,18 @@
     if (els.btnBackToScene) els.btnBackToScene.addEventListener("click", backToFirstGiftPrompt);
     if (els.btnOpenSecondGift) els.btnOpenSecondGift.addEventListener("click", openSecondGift);
     if (els.btnBackFirstGift) els.btnBackFirstGift.addEventListener("click", backToFirstGift);
+    if (els.btnOpenThirdGift) els.btnOpenThirdGift.addEventListener("click", openThirdGift);
+    if (els.btnBackSecondGift) els.btnBackSecondGift.addEventListener("click", backToSecondGift);
+    if (els.thirdGiftLetter) {
+      els.thirdGiftLetter.addEventListener("input", function () {
+        try {
+          window.localStorage.setItem("christmas-wish-third-gift-letter", els.thirdGiftLetter.value);
+          if (els.letterSaveStatus) els.letterSaveStatus.textContent = "Saved automatically";
+        } catch (error) {
+          if (els.letterSaveStatus) els.letterSaveStatus.textContent = "Could not save";
+        }
+      });
+    }
     if (els.btnReplay) els.btnReplay.addEventListener("click", replayExperience);
     if (els.btnAudio) {
       els.btnAudio.addEventListener("click", function () {

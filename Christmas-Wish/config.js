@@ -19,7 +19,7 @@
 
   var DEFAULT_CONFIG = {
     // --- Personalization ---
-    recipientName: "My Dear Friend",
+    recipientName: "GEET",
     senderName: "From Aaditya",
     headline: "Merry Christmas",
     message:
@@ -38,6 +38,9 @@
       { image: "assets/IMG-20260215-WA0019.jpg", note: "May Dreams Come True" },
       { image: "assets/IMG-20260215-WA0013.jpg", note: "Shine So Bright" },
     ],
+    thirdGiftTitle: "A Letter From My Heart",
+    thirdGiftLetter:
+      "Dear Prii,\n\nI never want to say or do anything that makes you uncomfortable or spoils your mood. Kuch feelings hain, and I don’t want to pretend that they don’t exist. But whenever I think about what really matters, our friendship always comes first. Tera comfort aur yeh special bond humara sabse important hai.\n\nI’m happy just having you in my life, and I hope we keep laughing, teasing, and making memories the way we always do. No pressure, no expectations—sirf ek genuine wish ki humari friendship always stay happy and strong.\n\nMerry Christmas, yaar! 🎄",
 
     // Optional custom MP3 URL (leave "" to use built-in Web Audio Music Box)
     musicUrl: "",
